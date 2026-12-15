@@ -2,7 +2,9 @@
 
 A Chrome extension that tells you which AI app to use for what you're doing on any page, and gives you a ready-made prompt for it.
 
-**Demo video:** ADD-YOUR-YOUTUBE-LINK · **Results table:** [RESULTS.md](RESULTS.md) · **Test set:** [bench/cases.js](bench/cases.js) · **Model code:** [llm.js](llm.js)
+**Demo video:** ADD-YOUR-YOUTUBE-LINK · **Test set:** [bench/cases.js](bench/cases.js) · **Model code:** [llm.js](llm.js)
+
+**Results (17 cases, 16 Dec 2026):** Claude Haiku 5.5 17/17 · Gemini 3.5 Flash-Lite 13/17 (2 API errors) · rules alone 11/17. Every reply that came back was valid JSON. Full table: [RESULTS.md](RESULTS.md)
 
 - **Version 2.4 (assignment 1):** rules plus a dated snapshot of public rankings from Arena (arena.ai). No AI model inside.
 - **Version 3.1:** a new task, **Make an explainer video**, with Gemini Notebook, Claude and Gemini.
@@ -132,7 +134,7 @@ If a model says to slow down (a per-minute limit), Which AI waits the time it as
 | `bench/cases.js` | The baseline task set: 17 cases with the tasks that count as right |
 | `bench/bench.html`, `.js`, `.css`, `benchlib.js` | The test-set page and the results table |
 | `tests/llm.test.js` | Checks for the schema, the check, streaming, the retry and the table: `node --test tests/llm.test.js` (no network needed) |
-| `RESULTS.md` | The results table: replace it with the one the test set makes |
+| `RESULTS.md` | The results table from the test set (Gemini 3.5 Flash-Lite vs Claude Haiku 5.5), with notes on what it shows |
 
 ## Limits
 
