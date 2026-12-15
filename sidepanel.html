@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which AI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="bar">
+    <span class="wordmark"><img src="icons/icon32.png" alt="" width="20" height="20">Which AI</span>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="sign" aria-labelledby="where">
+      <div class="sign-face">
+        <p class="sign-where" id="where">Reading this page</p>
+        <p class="sign-page" id="pageTitle"></p>
+        <ul class="sign-list" id="suggested"></ul>
+      </div>
+    </section>
+
+    <section class="ai" id="ai" aria-labelledby="aiTitle">
+      <div class="ai-head">
+        <h2 id="aiTitle">Ask AI</h2>
+        <span class="chip" id="aiModel"></span>
+      </div>
+      <div id="aiBody"></div>
+    </section>
+
+    <div class="banner" id="workBanner" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z" fill="#F2B51B" stroke="#15191E" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 7v6.2" stroke="#15191E" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.4" r="1.3" fill="#15191E"/></svg>
+      <p><strong>This looks like a work site.</strong> Check your company's AI rules before you paste anything from here into a public AI app.</p>
+    </div>
+
+    <div class="picked" id="picked" hidden></div>
+
+    <section class="reco" id="reco" tabindex="-1" hidden></section>
+
+    <form class="goal" id="goalForm" autocomplete="off">
+      <label for="goal">Or type what you want to do</label>
+      <div class="goal-row">
+        <input id="goal" type="text" placeholder="e.g. make slides from this article">
+        <button class="btn btn-secondary" type="submit" id="goalBtn">Find tasks</button>
+      </div>
+      <div id="goalResults" aria-live="polite"></div>
+    </form>
+
+    <details class="all-tasks" id="allTasks">
+      <summary>All tasks</summary>
+      <div id="taskGroups"></div>
+    </details>
+  </main>
+
+  <section class="settings" id="settings" hidden>
+    <button class="link-btn" id="backBtn" type="button">Back</button>
+    <h2>Settings</h2>
+    <form id="settingsForm">
+      <fieldset class="ai-settings">
+        <legend>AI model</legend>
+        <p class="hint">Ask AI sends the page's address and title, the text you selected and, in Gmail, the open conversation to the model you choose here. Nothing is sent until you click Let AI decide or Ask AI.</p>
+        <label for="llmModel">Model</label>
+        <select id="llmModel"></select>
+        <input id="llmOther" type="text" spellcheck="false" placeholder="Model id, e.g. gemini-3.6-flash or claude-sonnet-5-5" hidden>
+        <p class="hint" id="llmPrice"></p>
+
+        <label for="geminiKey">Gemini API key</label>
+        <p class="hint">Free to create at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. The free tier needs no card.</p>
+        <input id="geminiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini key">
+
+        <label for="claudeKey">Claude API key</label>
+        <p class="hint">Create one at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a>. Needs API credit.</p>
+        <input id="claudeKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Claude key">
+        <p class="hint">Keys stay in Chrome on this computer and go only to Google or Anthropic. Blur them in videos.</p>
+
+        <label class="check"><input type="checkbox" id="jsonMode"> Use the model's own JSON mode (recommended)</label>
+        <p class="hint">Either way, Which AI checks every reply against its schema and asks once more, with the errors, if a reply fails.</p>
+        <label class="check"><input type="checkbox" id="breakFirst"> For demos: break the first reply on purpose, to show the check and the retry</label>
+
+        <div class="row">
+          <button class="btn btn-quiet" id="testModel" type="button">Test the model</button>
+          <span class="status" id="testStatus" role="status"></span>
+        </div>
+        <p><a href="bench/bench.html" target="_blank" id="benchLink">Run the test set and make the results table</a></p>
+      </fieldset>
+
+      <label class="check"><input type="checkbox" id="fillApps"> Put the picture and prompt into the AI app for me</label>
+      <p class="hint">Works in ChatGPT, Claude, Gemini, Copilot and other chat apps. The first time, Chrome asks you to allow Which AI on those sites. It never presses Send. Turn this off to paste them yourself.</p>
+
+      <label for="translateTo">Translate into</label>
+      <select id="translateTo"></select>
+
+      <label for="myApps">Your AI apps</label>
+      <p class="hint">One per line, as name and link, for example: Claude, https://claude.ai/new. They appear first under "Or pick another app".</p>
+      <textarea id="myApps" rows="5" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="btn btn-quiet" id="exportApps" type="button">Download backup</button>
+        <button class="btn btn-quiet" id="importApps" type="button">Load backup</button>
+        <input id="importFile" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+      </div>
+
+      <label for="workSites">Work sites</label>
+      <p class="hint">One per line. On these sites Which AI shows a warning before you paste into a public AI app.</p>
+      <textarea id="workSites" rows="6" spellcheck="false"></textarea>
+
+      <label for="approved">AI tools your company allows</label>
+      <p class="hint">One per line, as name and link, for example: Company Copilot, https://copilot.example.com. These are shown first on work sites.</p>
+      <textarea id="approved" rows="4" spellcheck="false"></textarea>
+
+      <div class="row">
+        <button class="btn btn-primary" type="submit">Save settings</button>
+        <span class="status" id="settingsStatus" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+
+  <script src="data.js"></script>
+  <script src="brain.js"></script>
+  <script src="llm.js"></script>
+  <script src="fill.js"></script>
+  <script src="email.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

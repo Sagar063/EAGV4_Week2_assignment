@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which AI: test set</title>
+  <link rel="stylesheet" href="../sidepanel.css">
+  <link rel="stylesheet" href="bench.css">
+</head>
+<body class="bench">
+  <header class="bar">
+    <span class="wordmark"><img src="../icons/icon32.png" alt="" width="20" height="20">Which AI: test set</span>
+  </header>
+
+  <main>
+    <p class="lead">Runs the <span id="caseCount"></span> baseline cases through the rules (version 2.4, no model) and two AI models, using the same code as the side panel: each reply streams in, is checked against the schema, and gets one retry with the errors if it fails. Then it writes the results table for your repository.</p>
+
+    <section class="setup" aria-label="Setup">
+      <div class="pick-row">
+        <label>Model A <select id="modelA"></select></label>
+        <label>Model B <select id="modelB"></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="jsonMode"> Use each model's own JSON mode (as in Settings)</label>
+      <label class="check"><input type="checkbox" id="freeTier" checked> My Gemini key is on the free tier: wait 13 s between Gemini calls (about 5 a minute)</label>
+      <p class="hint" id="keys"></p>
+      <p class="hint" id="prices"></p>
+      <p class="warn-note" id="breakWarn" hidden>The demo setting "break the first reply on purpose" is on in Settings, so every first reply will fail on purpose. Untick it in the side panel's Settings, save, and reload this page.</p>
+      <div class="row">
+        <button class="btn btn-primary" id="run" type="button">Run the test set</button>
+        <button class="btn btn-quiet" id="stop" type="button" disabled>Stop</button>
+        <span class="status" id="progress" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <h2>Results</h2>
+    <div class="table-wrap"><table id="summary" class="results"></table></div>
+    <div class="row">
+      <button class="btn btn-secondary" id="copyMd" type="button" disabled>Copy the table (Markdown)</button>
+      <button class="btn btn-quiet" id="saveMd" type="button" disabled>Download RESULTS.md</button>
+      <button class="btn btn-quiet" id="saveJson" type="button" disabled>Download results.json</button>
+      <span class="status" id="copyStatus" role="status"></span>
+    </div>
+    <p class="hint defs">Success: the final reply passed the check and picked a task the case accepts. Valid JSON: one JSON object that passes every check (types, the task ids, length limits, no extra fields). Latency: to the first text, and to the full reply including any retry. Cost: tokens × list price.</p>
+
+    <h2>Per case</h2>
+    <div class="table-wrap"><table id="cases" class="results per-case"></table></div>
+    <p class="hint">Click a model's cell to see its reply.</p>
+    <pre class="reply" id="reply" hidden></pre>
+  </main>
+
+  <script src="../data.js"></script>
+  <script src="../brain.js"></script>
+  <script src="../llm.js"></script>
+  <script src="cases.js"></script>
+  <script src="benchlib.js"></script>
+  <script src="bench.js"></script>
+</body>
+</html>

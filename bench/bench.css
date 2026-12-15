@@ -1,0 +1,55 @@
+/* The test-set page: the side panel's look, at page width. */
+body.bench { max-width: 1100px; margin: 0 auto; padding-bottom: 40px; }
+.bench main { padding: 0 16px; }
+.bench h2 { margin: 26px 0 8px; font-size: 24px; }
+.lead { margin-top: 12px; font-size: 15px; max-width: 75ch; }
+.setup {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--sign);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.pick-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.pick-row label { display: flex; flex-direction: column; gap: 4px; font-weight: 500; font-size: 13.5px; }
+.pick-row select {
+  min-width: 240px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.setup .hint { margin: 8px 0 0; }
+.setup .missing { color: #a1270f; font-weight: 500; }
+.defs { margin-top: 8px; max-width: 90ch; }
+.table-wrap { overflow-x: auto; }
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.results th, .results td { padding: 7px 10px; border-bottom: 1px solid var(--hairline); text-align: left; vertical-align: top; }
+.results th { font-weight: 600; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.results tbody tr:last-child td { border-bottom: 0; }
+.per-case td.cell { cursor: pointer; white-space: nowrap; }
+.per-case td.cell:hover { background: var(--sign-tint); }
+.per-case td.selected { outline: 2px solid var(--sign); outline-offset: -2px; }
+.per-case .sub { display: block; color: var(--muted); font-size: 12px; }
+.yes { color: var(--sign); font-weight: 700; }
+.no { color: #a1270f; font-weight: 700; }
+.wait { color: var(--muted); }
+.reply {
+  margin-top: 8px;
+  padding: 10px 12px;
+  max-height: 340px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--surface);
+  font: 12.5px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
