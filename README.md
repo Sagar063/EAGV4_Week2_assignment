@@ -2,7 +2,7 @@
 
 A Chrome extension that tells you which AI app to use for what you're doing on any page, and gives you a ready-made prompt for it.
 
-**Demo video:** ADD-YOUR-YOUTUBE-LINK · **Test set:** [bench/cases.js](bench/cases.js) · **Model code:** [llm.js](llm.js)
+**Demo video:** [ADD-YOUR-YOUTUBE-LINK](https://youtu.be/HBnbJAnSZZ4) · **Test set:** [bench/cases.js](bench/cases.js) · **Model code:** [llm.js](llm.js)
 
 **Results (17 cases, 16 Dec 2026):** Claude Haiku 5.5 17/17 · Gemini 3.5 Flash-Lite 13/17 (2 API errors) · rules alone 11/17. Every reply that came back was valid JSON. Full table: [RESULTS.md](RESULTS.md)
 
